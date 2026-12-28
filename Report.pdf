@@ -1,0 +1,477 @@
+## A Comparative Study of Six Fundamental Sorting Algorithms
+
+---
+
+# 1. INTRODUCTION
+
+Sorting is one of the most fundamental operations in computer science. It is the process of arranging data elements in a particular order, generally ascending or descending.
+
+Sorting algorithms are widely used in searching, data analysis, database management, and many other applications. Different sorting algorithms use different techniques to arrange data, and their performance depends on factors such as input size, initial arrangement of elements, and algorithm design.
+
+In this report, six commonly used sorting algorithms are studied:
+
+1. Bubble Sort
+2. Selection Sort
+3. Insertion Sort
+4. Merge Sort
+5. Quick Sort
+6. Heap Sort
+
+Each algorithm is analyzed based on its working principle, time complexity, space complexity, stability, advantages, and disadvantages.
+
+---
+
+# 2. BUBBLE SORT
+
+### 2.1 Definition
+
+Bubble Sort is a simple comparison-based sorting algorithm that repeatedly compares adjacent elements and swaps them if they are in the wrong order.
+
+The algorithm continues making passes through the array until the elements are arranged in the required order.
+
+### 2.2 Working Principle
+
+1. Start from the first element of the array.
+2. Compare two adjacent elements.
+3. If the first element is greater than the second element, swap them.
+4. Continue comparing adjacent elements until the end of the array.
+5. After each pass, the largest unsorted element reaches its correct position.
+6. Repeat the process until the array becomes sorted.
+
+### 2.3 Example
+
+Consider the following array:
+
+`[5, 3, 8, 2, 1]`
+
+After the first pass:
+
+`[3, 5, 2, 1, 8]`
+
+After the second pass:
+
+`[3, 2, 1, 5, 8]`
+
+After the third pass:
+
+`[2, 1, 3, 5, 8]`
+
+After the fourth pass:
+
+`[1, 2, 3, 5, 8]`
+
+The final sorted array is:
+
+`[1, 2, 3, 5, 8]`
+
+### 2.4 Time Complexity
+
+| Case         | Time Complexity |
+| ------------ | --------------- |
+| Best Case    | O(n²)           |
+| Average Case | O(n²)           |
+| Worst Case   | O(n²)           |
+
+The basic fixed-pass implementation performs comparisons even when the array is already sorted.
+
+An optimized implementation using a swap flag can achieve O(n) best-case time by stopping when a complete pass makes no swaps.
+
+### 2.5 Space Complexity
+
+**O(1)**
+
+Bubble Sort is an in-place sorting algorithm because it requires only a constant amount of additional memory.
+
+### 2.6 Stability
+
+**Stable**
+
+Bubble Sort preserves the relative order of equal elements when swaps are performed only for strictly greater elements.
+
+### 3.9 Bar Chart: Time Complexity Comparison
+
+The following chart represents the relative growth of the complexity functions.
+
+Best Case: O(n²)
+Average Case: O(n²)
+Worst Case: O(n²)
+
+```text
+Bubble Sort
+
+Best Case     | ████████████████████████████████ O(n²)
+Average Case  | ████████████████████████████████ O(n²)
+Worst Case    | ████████████████████████████████ O(n²)
+```
+
+Note: This chart follows the basic fixed-pass implementation described in the reference study. With early termination, the best case becomes O(n).
+
+---
+
+# 4. SELECTION SORT
+
+Consider the following array:
+
+`[64, 25, 12, 22, 11]`
+
+Pass 1: Select minimum element 11.
+
+`[11, 25, 12, 22, 64]`
+
+Pass 2: Select minimum element 12.
+
+`[11, 12, 25, 22, 64]`
+
+Pass 3: Select minimum element 22.
+
+`[11, 12, 22, 25, 64]`
+
+Pass 4: Select minimum element 25.
+
+`[11, 12, 22, 25, 64]`
+
+Final sorted array:
+
+`[11, 12, 22, 25, 64]`
+
+### 4.1 Time Complexity
+
+| Case         | Time Complexity |
+| ------------ | --------------- |
+| Best Case    | O(n²)           |
+| Average Case | O(n²)           |
+| Worst Case   | O(n²)           |
+
+Selection Sort always searches for the minimum element in the remaining unsorted portion.
+
+Therefore, its time complexity does not significantly depend on the initial arrangement of the array.
+
+### 4.2 Space Complexity
+
+**O(1)**
+
+Selection Sort performs sorting within the original array and requires constant additional memory.
+
+### 4.3 Stability
+
+**Unstable**
+
+The standard Selection Sort algorithm is not stable because swapping elements can change the relative order of equal elements.
+
+### 4.4 Bar Chart: Time Complexity Comparison
+
+Best Case: O(n²)
+Average Case: O(n²)
+Worst Case: O(n²)
+
+```text
+Selection Sort
+
+Best Case     | ████████████████████████████████ O(n²)
+Average Case  | ████████████████████████████████ O(n²)
+Worst Case    | ████████████████████████████████ O(n²)
+```
+
+All three cases have the same quadratic time complexity because the algorithm always searches for the minimum element.
+
+---
+
+# 5. INSERTION SORT
+
+Consider the following array:
+
+`[5, 3, 4, 1, 2]`
+
+Pass 1:
+
+`[3, 5, 4, 1, 2]`
+
+Pass 2:
+
+`[3, 4, 5, 1, 2]`
+
+Pass 3:
+
+`[1, 3, 4, 5, 2]`
+
+Pass 4:
+
+`[1, 2, 3, 4, 5]`
+
+Final sorted array:
+
+`[1, 2, 3, 4, 5]`
+
+### 5.4 Time Complexity
+
+| Case         | Time Complexity |
+| ------------ | --------------- |
+| Best Case    | O(n)            |
+| Average Case | O(n²)           |
+| Worst Case   | O(n²)           |
+
+**Best Case:** When the array is already sorted, each element requires only one comparison with its predecessor.
+
+**Average Case:** Elements may need to be shifted several positions to reach their correct locations.
+
+**Worst Case:** When the array is sorted in reverse order, each new element must be compared with and shifted past all previously processed elements.
+
+### 5.5 Space Complexity
+
+**O(1)**
+
+Insertion Sort requires only a constant amount of additional memory.
+
+### 5.6 Stability
+
+**Stable**
+
+Insertion Sort preserves the relative order of equal elements when implemented using the standard shifting technique.
+
+### 5.9 Bar Chart: Time Complexity Comparison
+
+Best Case: O(n)
+Average Case: O(n²)
+Worst Case: O(n²)
+
+```text
+Insertion Sort
+
+Best Case     | ██                               O(n)
+Average Case  | ████████████████████████████████ O(n²)
+Worst Case    | ████████████████████████████████ O(n²)
+```
+
+The best-case performance is linear because the algorithm performs very few operations when the array is already sorted.
+
+---
+
+# 6. MERGE SORT
+
+Consider the following array:
+
+`[38, 27, 43, 3, 9, 82, 10]`
+
+First, divide the array:
+
+`[38, 27, 43, 3]` and `[9, 82, 10]`
+
+Continue dividing until individual elements remain.
+
+Then merge the elements in sorted order.
+
+Final sorted array:
+
+`[3, 9, 10, 27, 38, 43, 82]`
+
+### 6.4 Time Complexity
+
+| Case         | Time Complexity |
+| ------------ | --------------- |
+| Best Case    | O(n log n)      |
+| Average Case | O(n log n)      |
+| Worst Case   | O(n log n)      |
+
+Merge Sort divides the array into two parts at every recursive level.
+
+The number of levels is approximately log₂n, and the merging operation requires O(n) time at each level.
+
+Therefore, the overall time complexity is O(n log n) in all three cases.
+
+### 6.5 Space Complexity
+
+**O(n)** auxiliary space for array-based implementation.
+
+Merge Sort requires additional memory to store temporary arrays during the merging process.
+
+The recursion stack additionally requires O(log n) space.
+
+### 6.6 Stability
+
+**Stable**
+
+Merge Sort is stable when equal elements from the left subarray are selected before equal elements from the right subarray during merging.
+
+### 6.9 Bar Chart: Time Complexity Comparison
+
+Best Case: O(n log n)
+Average Case: O(n log n)
+Worst Case: O(n log n)
+
+```text
+Merge Sort
+
+Best Case     | ████████████████████████████████ O(n log n)
+Average Case  | ████████████████████████████████ O(n log n)
+Worst Case    | ████████████████████████████████ O(n log n)
+```
+
+All three cases have the same time complexity because the algorithm always divides and merges the array through approximately log₂n levels.
+
+---
+
+# 7. QUICK SORT
+
+Consider the following array:
+
+`[10, 7, 8, 9, 1, 5]`
+
+Choose 5 as the pivot.
+
+After partitioning:
+
+`[1, 5, 8, 9, 10, 7]`
+
+The pivot 5 is now in its correct position.
+
+Next, sort the left and right partitions recursively.
+
+Final sorted array:
+
+`[1, 5, 7, 8, 9, 10]`
+
+### 7.4 Time Complexity
+
+| Case         | Time Complexity |
+| ------------ | --------------- |
+| Best Case    | O(n log n)      |
+| Average Case | O(n log n)      |
+| Worst Case   | O(n²)           |
+
+**Best Case:** Occurs when the pivot divides the array into two approximately equal parts.
+
+**Average Case:** Occurs when partitions are reasonably balanced over successive recursive calls.
+
+**Worst Case:** Occurs when partitions are highly unbalanced, such as when one partition contains almost all elements and the other contains very few.
+
+Pivot selection plays an important role in Quick Sort performance.
+
+Using a random pivot reduces the likelihood of consistently unbalanced partitions, although the theoretical worst-case complexity remains O(n²).
+
+### 7.5 Space Complexity
+
+- Average Case: O(log n) recursion stack.
+- Worst Case: O(n) recursion stack.
+
+The partitioning process is generally performed in place.
+
+### 7.6 Stability
+
+**Unstable**
+
+The standard in-place Quick Sort algorithm does not preserve the relative order of equal elements.
+
+### 7.9 Bar Chart: Time Complexity Comparison
+
+Best Case: O(n log n)
+Average Case: O(n log n)
+Worst Case: O(n²)
+
+```text
+Quick Sort
+
+Best Case     | ████████                         O(n log n)
+Average Case  | ████████                         O(n log n)
+Worst Case    | ████████████████████████████████ O(n²)
+```
+
+Quick Sort generally performs efficiently when the pivot divides the array into balanced partitions. However, highly unbalanced partitions can increase its running time to O(n²).
+
+---
+
+# 8. HEAP SORT
+
+Consider the following array:
+
+`[4, 10, 3, 5, 1]`
+
+After building a Max Heap:
+
+`[10, 5, 3, 4, 1]`
+
+Move the largest element to the end and restore the heap.
+
+Continue the extraction and heapify operations.
+
+Final sorted array:
+
+`[1, 3, 4, 5, 10]`
+
+### 8.4 Time Complexity
+
+| Case         | Time Complexity |
+| ------------ | --------------- |
+| Best Case    | O(n log n)      |
+| Average Case | O(n log n)      |
+| Worst Case   | O(n log n)      |
+
+Building the initial heap requires O(n) time.
+
+After building the heap, the algorithm repeatedly extracts the maximum element and restores the heap property.
+
+Each extraction requires O(log n) time, and the process is repeated approximately n times.
+
+Therefore, the overall time complexity is O(n log n) in all three cases.
+
+### 8.5 Space Complexity
+
+**O(1)** auxiliary space for iterative in-place implementation.
+
+Heap Sort performs sorting within the original array and does not require an additional array.
+
+A recursive heapify implementation may require O(log n) recursion stack space.
+
+### 8.6 Stability
+
+**Unstable**
+
+Heap Sort does not preserve the relative order of equal elements because the heap operations involve swapping elements at different positions.
+
+### 8.9 Bar Chart: Time Complexity Comparison
+
+Best Case: O(n log n)
+Average Case: O(n log n)
+Worst Case: O(n log n)
+
+```text
+Heap Sort
+
+Best Case     | ████████████████████████████████ O(n log n)
+Average Case  | ████████████████████████████████ O(n log n)
+Worst Case    | ████████████████████████████████ O(n log n)
+```
+
+Heap Sort provides consistent O(n log n) performance regardless of the initial arrangement of the input array.
+
+---
+
+# 9. FINAL COMPARISON OF ALL SORTING ALGORITHMS
+
+The following table compares all six algorithms based on their time complexity, space complexity, stability, and important characteristics.
+
+| Algorithm      | Best Case  | Average Case | Worst Case | Space Complexity | Stability | Notes                                              |
+| -------------- | ---------- | ------------ | ---------- | ---------------- | --------- | -------------------------------------------------- |
+| Bubble Sort    | O(n²)\*    | O(n²)        | O(n²)      | O(1)             | Stable    | Simple but inefficient for large datasets.         |
+| Selection Sort | O(n²)      | O(n²)        | O(n²)      | O(1)             | Unstable  | Performs fewer swaps.                              |
+| Insertion Sort | O(n)       | O(n²)        | O(n²)      | O(1)             | Stable    | Efficient for small and nearly sorted arrays.      |
+| Merge Sort     | O(n log n) | O(n log n)   | O(n log n) | O(n)             | Stable    | Predictable performance but requires extra memory. |
+| Quick Sort     | O(n log n) | O(n log n)   | O(n²)      | O(log n) average | Unstable  | Usually fast; pivot selection is important.        |
+| Heap Sort      | O(n log n) | O(n log n)   | O(n log n) | O(1)\*\*         | Unstable  | Guaranteed performance with in-place sorting.      |
+
+\*Bubble Sort best case is O(n) when an early-termination flag is used. Without it, the best case is O(n²).
+
+\*\*Heap Sort uses O(1) auxiliary space with iterative heapify. Recursive heapify may require O(log n) stack space.
+
+---
+
+# 10. OVERALL PERFORMANCE ANALYSIS
+
+Based on the time complexity of all six algorithms, the following observations can be made:
+
+1. Bubble Sort, Selection Sort, and Insertion Sort have O(n²) average-case time complexity.
+2. Insertion Sort performs better when the input array is already sorted or nearly sorted.
+3. Selection Sort performs fewer swaps compared to Bubble Sort, but it still requires O(n²) comparisons.
+4. Merge Sort provides O(n log n) time complexity in all cases, making it suitable for large datasets.
+5. Quick Sort generally performs efficiently in practical applications, but its worst-case complexity can reach O(n²).
+6. Heap Sort guarantees O(n log n) time complexity and requires constant auxiliary space in its iterative implementation.
+7. Merge Sort and Insertion Sort are stable, whereas standard Selection Sort, Quick Sort, and Heap Sort are unstable.
